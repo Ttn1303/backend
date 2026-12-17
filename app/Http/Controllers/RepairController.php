@@ -118,18 +118,20 @@ class RepairController extends Controller
             return response()->json();
         }
 
+        $receiptDate = $request->receiptDate ?? $request->created_at;
         $repair = Repair::create([
             'customer_id' => $name_cus->id,
             'vehicle_infor_id' => $license_plate->id,
             'code' => $request->repairCode,
-            'state' => $request->state,
+            'state' => (string) ($request->state ?? '1'),
             'user_id' => $request->staff,
-            'receipt_date' => $request->receiptDate,
-            'appointmentdate' => $request->appointmentDate,
+            'receipt_date' => $receiptDate ? Carbon::parse($receiptDate)->format('Y-m-d H:i:s') : Carbon::now(),
+            'appointment_date' => $request->appointmentDate ? Carbon::parse($request->appointmentDate)->format('Y-m-d H:i:s') : Carbon::now(),
+            'total' => $request->total ?? 0,
             'note' => $request->note,
             'service' => $request->service,
-            'vehicleCondition' => $request->vehicleCondition,
-            'customerRequest' => $request->customerRequest,
+            'vehicle_condition' => $request->vehicleCondition,
+            'customer_request' => $request->customerRequest,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ]);

@@ -13,7 +13,7 @@ class ReceiptController extends Controller
     {
         $receipt = ReceiptDetail::with([
             'Receipt' => function ($query) {
-                return $query->select('id', 'user_id', 'receipt_name', 'receipt_date', 'total', 'note')->with([
+                return $query->select('id', 'user_id', 'receipt_name', 'receipt_date', 'note')->with([
                     'User' => function ($stub) {
                         return $stub->select('id', 'name');
                     },
