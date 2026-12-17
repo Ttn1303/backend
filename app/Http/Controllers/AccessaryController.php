@@ -6,6 +6,7 @@ use App\Models\Accessary;
 use App\Models\Receipt;
 use App\Models\ReceiptDetail;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class AccessaryController extends Controller
@@ -111,8 +112,7 @@ class AccessaryController extends Controller
         $receipt = Receipt::create([
             'user_id' => $request->user_id,
             'receipt_name' => $request->receipt_name,
-            'receipt_date' => $request->date,
-            'total' => $request->quantity * $request->import_price,
+            'receipt_date' => $request->date ? Carbon::parse($request->date)->format('Y-m-d H:i:s') : Carbon::now(),
             'note' => $request->note
         ]);
 
@@ -120,7 +120,8 @@ class AccessaryController extends Controller
             'receipt_id' => $receipt->id,
             'accessary_id' => $accessary->id,
             'quantity' => $request->quantity,
-            'import_price' => $request->import_price
+            'import_price' => $request->import_price,
+            'total' => $request->quantity * $request->import_price
         ]);
 
         $result = Accessary::where('id', $id)->update([
@@ -164,8 +165,8 @@ class AccessaryController extends Controller
             'name' => $request->name,
             'unit_id' => $request->unit_id,
             'price' => $request->price,
-            'import_price' => $request->import_price,
-            'description' => $request->description
+            'quantity' => $request->quantity ?? 0,
+            'description' => $request->description ?? ''
         ]);
 
         if ($accessary) {

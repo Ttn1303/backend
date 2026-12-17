@@ -11,7 +11,8 @@ class ReceiptDetail extends Model
         'receipt_id',
         'accessary_id',
         'quantity',
-        'import_price'
+        'import_price',
+        'total'
     ];
     public function Accessary()
     {
